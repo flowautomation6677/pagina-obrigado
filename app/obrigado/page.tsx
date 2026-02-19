@@ -7,6 +7,7 @@ declare global {
     interface Window {
         dataLayer: any[];
     }
+    var dataLayer: any[];
 }
 
 function RedirectContent() {
@@ -20,10 +21,10 @@ function RedirectContent() {
 
         // Só dispara se tiver pelo menos o email ou telefone
         if (emailParam || telefoneParam) {
-            window.dataLayer = window.dataLayer || [];
+            globalThis.dataLayer = globalThis.dataLayer || [];
 
             // 2. Empurrar para o DataLayer com estrutura para o Meta
-            window.dataLayer.push({
+            globalThis.dataLayer.push({
                 event: "userDataReady", // Evento gatilho
                 user_data: {
                     email_address: emailParam,
@@ -34,17 +35,17 @@ function RedirectContent() {
 
             // Opcional: Limpar a URL visualmente para não deixar os dados expostos
             const newurl =
-                window.location.protocol +
+                globalThis.location.protocol +
                 "//" +
-                window.location.host +
-                window.location.pathname;
-            window.history.replaceState({ path: newurl }, "", newurl);
+                globalThis.location.host +
+                globalThis.location.pathname;
+            globalThis.history.replaceState({ path: newurl }, "", newurl);
         }
 
         // Redirect after 3 seconds
         const timer = setTimeout(() => {
             // REPLACE THIS URL WITH YOUR ACTUAL WHATSAPP GROUP LINK
-            window.location.href = "https://chat.whatsapp.com/BgDSugBmC6e7y45fI9hMk9";
+            globalThis.location.href = "https://chat.whatsapp.com/BgDSugBmC6e7y45fI9hMk9";
         }, 3000);
 
         return () => clearTimeout(timer);
