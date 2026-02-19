@@ -15,15 +15,26 @@ function RedirectContent() {
 
     useEffect(() => {
         // 1. Ler os parâmetros da URL
-        const emailParam = searchParams.get("email");
-        const nomeParam = searchParams.get("nome");
-        const telefoneParam = searchParams.get("telefone");
+        let emailParam = searchParams.get("email");
+        let nomeParam = searchParams.get("nome");
+        let telefoneParam = searchParams.get("telefone");
 
-        // Só dispara se tiver pelo menos o email ou telefone
+        // 2. TRATAMENTO DE DADOS (Obrigatório para o Meta)
+        if (emailParam && (!emailParam.includes('@') || !emailParam.includes('.'))) {
+            emailParam = null; // Descarta se não for um e-mail válido real
+        } else if (emailParam) {
+            emailParam = emailParam.trim().toLowerCase(); // Remove espaços e força minúsculo
+        }
+
+        if (telefoneParam) {
+            telefoneParam = telefoneParam.trim().replaceAll(/[()\-\s]/g, ''); // Deixa só os números
+        }
+
+        // 3. Dispara se tiver pelo menos o email ou telefone válidos
         if (emailParam || telefoneParam) {
             globalThis.dataLayer = globalThis.dataLayer || [];
 
-            // 2. Empurrar para o DataLayer com estrutura para o Meta
+            // Empurrar para o DataLayer com estrutura para o Meta
             globalThis.dataLayer.push({
                 event: "userDataReady", // Evento gatilho
                 user_data: {
@@ -33,16 +44,12 @@ function RedirectContent() {
                 },
             });
 
-            // Opcional: Limpar a URL visualmente para não deixar os dados expostos
-            const newurl =
-                globalThis.location.protocol +
-                "//" +
-                globalThis.location.host +
-                globalThis.location.pathname;
-            globalThis.history.replaceState({ path: newurl }, "", newurl);
+            // ATENÇÃO: O bloco history.replaceState foi REMOVIDO propositalmente!
+            // Deixe a URL "suja" durante os 3 segundos para que o script do Facebook
+            // tenha tempo de ler o parâmetro &fbclid da barra de endereço.
         }
 
-        // Redirect after 3 seconds
+        // 4. Redirect after 3 seconds
         const timer = setTimeout(() => {
             // REPLACE THIS URL WITH YOUR ACTUAL WHATSAPP GROUP LINK
             globalThis.location.href = "https://chat.whatsapp.com/BgDSugBmC6e7y45fI9hMk9";
