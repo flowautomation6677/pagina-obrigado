@@ -44,7 +44,7 @@ function RedirectContent() {
         // Redirect after 3 seconds
         const timer = setTimeout(() => {
             // REPLACE THIS URL WITH YOUR ACTUAL WHATSAPP GROUP LINK
-            window.location.href = "https://chat.whatsapp.com/YOUR_GROUP_LINK_HERE";
+            window.location.href = "https://chat.whatsapp.com/BgDSugBmC6e7y45fI9hMk9";
         }, 3000);
 
         return () => clearTimeout(timer);
