@@ -7,6 +7,7 @@ declare global {
     interface Window {
         dataLayer: any[];
     }
+    var dataLayer: any[];
 }
 
 function RedirectContent() {
@@ -21,22 +22,22 @@ function RedirectContent() {
         console.log("1. URL capturada. Email:", emailParam, "Telefone:", telefoneParam);
 
         // 2. Limpeza
-        if (emailParam && (emailParam.indexOf('@') === -1 || emailParam.indexOf('.') === -1)) {
+        if (emailParam && (!emailParam.includes('@') || !emailParam.includes('.'))) {
             emailParam = null;
         } else if (emailParam) {
             emailParam = emailParam.trim().toLowerCase();
         }
 
         if (telefoneParam) {
-            telefoneParam = telefoneParam.trim().replace(/[\(\)\-\s]/g, '');
+            telefoneParam = telefoneParam.trim().replaceAll(/[()\-\s]/g, '');
         }
 
         // 3. Disparo pro GTM
         if (emailParam || telefoneParam) {
             console.log("2. Dados válidos! Empurrando para o dataLayer...");
 
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({
+            globalThis.dataLayer = globalThis.dataLayer || [];
+            globalThis.dataLayer.push({
                 event: "userDataReady",
                 user_data: {
                     email_address: emailParam,
@@ -53,7 +54,7 @@ function RedirectContent() {
         // 4. Redirecionamento com delay
         const timer = setTimeout(() => {
             console.log("Redirecionando para o WhatsApp...");
-            window.location.href = "https://chat.whatsapp.com/BgDSugBmC6e7y45fI9hMk9";
+            globalThis.location.href = "https://chat.whatsapp.com/BgDSugBmC6e7y45fI9hMk9";
         }, 3000);
 
         return () => clearTimeout(timer);
