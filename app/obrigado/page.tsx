@@ -18,8 +18,9 @@ function RedirectContent() {
         let emailParam = searchParams.get("email");
         let nomeParam = searchParams.get("nome");
         let telefoneParam = searchParams.get("telefone");
+        let fbclidParam = searchParams.get("fbclid");
 
-        console.log("1. URL capturada. Email:", emailParam, "Telefone:", telefoneParam);
+        console.log("1. URL capturada. Email:", emailParam, "Telefone:", telefoneParam, "fbclid:", fbclidParam);
 
         // 2. Limpeza
         if (emailParam && (!emailParam.includes('@') || !emailParam.includes('.'))) {
@@ -33,7 +34,7 @@ function RedirectContent() {
         }
 
         // 3. Disparo pro GTM
-        if (emailParam || telefoneParam) {
+        if (emailParam || telefoneParam || fbclidParam) {
             console.log("2. Dados válidos! Empurrando para o dataLayer...");
 
             globalThis.dataLayer = globalThis.dataLayer || [];
@@ -43,6 +44,7 @@ function RedirectContent() {
                     email_address: emailParam,
                     phone_number: telefoneParam,
                     first_name: nomeParam,
+                    external_id: fbclidParam,
                 },
             });
 
