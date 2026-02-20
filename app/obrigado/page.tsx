@@ -55,7 +55,7 @@ function RedirectContent() {
         const timer = setTimeout(() => {
             console.log("Redirecionando para o WhatsApp...");
             globalThis.location.href = "https://chat.whatsapp.com/BgDSugBmC6e7y45fI9hMk9";
-        }, 3000);
+        }, 4000);
 
         return () => clearTimeout(timer);
     }, [searchParams]);
@@ -65,7 +65,7 @@ function RedirectContent() {
             <div className="flex flex-col items-center gap-6">
                 <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
                 <h1 className="text-xl md:text-2xl font-semibold animate-pulse">
-                    Redirecionando para o grupo vip em 3 segundos...
+                    Redirecionando para o grupo vip em 4 segundos...
                 </h1>
             </div>
         </main>
